@@ -1,5 +1,7 @@
 # Mixed-Signal Guitar Synthesizer
 
+![Powered guitar synthesizer prototype during bench testing](./assets/Subject.png)
+
 ## Overview
 Usually, synths are realized with keyboard input since the keyboard is universally understood by musicians, plus the frequency response of keyboard notes is pretty straightforward so processing is relatively simple. I've always liked synth sounds and how creative you can get with them but I can't play keyboard, so this project is essentially a way for me to be able to control a synthesizer using an instrument I can already play, the guitar.  
   
@@ -13,6 +15,10 @@ Furthermore, unlike many other hardware synths, I prioritized a single-supply bu
 The design combines an analog synthesis chain with microcontroller-based control. The full system covers power, preamplification, digital control, a VCO, VCF, VCA, a distortion effect, and their interconnections.
 
 **Signal flow:** guitar input → preamp → MCU sampling and control → VCO → VCF → VCA/distortion → output. The MCU reads the guitar signal and panel controls, then provides pitch and envelope-related control signals to the analog stages.
+
+**System block diagram:**
+
+![System block diagram showing the audio path, controls, and MCU connections](./assets/Presentation1.png)
 
 View the complete circuit design in the **[full schematic PDF](./assets/Guitar_Synth_Schematic.pdf)**.
 
@@ -35,7 +41,7 @@ First simulated in PSpice, followed with breadboard verification.
 ![Preamp frequency response](./assets/Simulation/Preamp_FrequencyResponse.png)
 
 ### Digital control
-An STM32H7A3 handles guitar sampling and the instrument controls. ADC inputs cover the guitar signal and panel controls, including cutoff,  attack, decay, sustain, and release settings, and arpeggiator sequence/speed settings. The STM32 sends a DAC control voltage (CV) for VCO control and filtered PWM CV's for the VCF and VCA. The STM32 also, through I2C, controls a display that shows the output waveform, after all controls/effects are applied. Firmware was uploaded initially through UART, and later through STLINK.
+An STM32H7A3 handles guitar sampling and the instrument controls. ADC inputs cover the guitar signal and panel controls, including cutoff,  attack, decay, sustain, and release settings, and arpeggiator sequence/speed settings. The STM32 sends a DAC control voltage (CV) for VCO control and filtered PWM CVs for the VCF and VCA. The STM32 also, through I2C, controls a display that shows the output waveform, after all controls/effects are applied. Firmware was uploaded initially through UART, and later through STLINK.
 
 ### 1. Voltage-Controlled Oscillator (VCO)
 The VCO converts the STM's control into oscillator behavior. This is done through a voltage-controlled current source circuit and a sawtooth core. The key idea is a charging current sets the capacitor's ramp slope.
@@ -111,6 +117,24 @@ Designed in **Altium Designer** with a focus on low-noise analog signal integrit
 ### Manufactured & Assembled PCB
 
 ![Manufactured Guitar Synth PCB](./assets/PCB.png)
+
+---
+
+## Measured Results
+
+### Pitch-tracking error
+
+![Pitch-tracking error in cents for notes E2 through E5](./assets/pitch_error.png)
+
+### VCO frequency versus DAC value
+
+![VCO output frequency versus DAC value](./assets/Screenshot%202026-12-05%20021149.png)
+
+### Final-PCB oscilloscope measurements
+
+| Sawtooth output | Square output |
+| :---: | :---: |
+| ![Sawtooth waveform measured on the final PCB](./assets/Picture1.png) | ![Square waveform measured on the final PCB](./assets/Picture2.png) |
 
 ---
 

@@ -98,6 +98,8 @@ First simulated in PSpice, followed with breadboard verification.
 ## Bench Testing and Verification
 The VCO, VCF, and VCA were all prototyped on breadboard for validation before proceeding to PCB design.
 
+For PCB bring-up, the board was assembled using solder paste and a hot plate. Power-node continuity was checked for shorts before applying power. The power section was then isolated from the rest of the board using the designed 0 Ω resistor links. With a current-limited bench supply, the regulator outputs were checked while the LDO output was disconnected from the rest of the circuit. After reconnecting the links, continuity was checked again, then the full board was powered from the current-limited supply.
+
 https://github.com/user-attachments/assets/f8aa55f1-8b83-40d0-8628-d2c2a30a74d2
 
 ---
@@ -106,7 +108,7 @@ https://github.com/user-attachments/assets/f8aa55f1-8b83-40d0-8628-d2c2a30a74d2
 Designed in **Altium Designer** with a focus on low-noise analog signal integrity and clean power distribution:
 * **Grounding & Power Planes:** Dedicated layer 2 as a continuous ground plane for short return paths, minimizing loop inductance and providing good EMI shielding. Layer 3 is a power plane, split between a 3.3 V section and a 12 V section such that all 3.3 V circuitry is covered by a continuous 3.3 V plane and all 12 V circuitry is covered by a continuous 12 V plane.
 * **Signal Routing:** Analog audio paths are physically separated from any high speed digital signals or other high frequency switching signals and each bridge between the analog and digital domains contains a buffer.
-* **Component Placement:** Components were placed based on their power requirements, return current paths, and generally how the signal propagates throughout each circuit which generally keeps trace length at a minimum.
+* **Component Placement:** Components were placed based on their power requirements, return current paths, and generally how the signal propagates throughout each circuit which generally keeps trace length at a minimum. Decoupling capacitors were all placed within 70 mils of each IC, with careful attention to those around the STM32 in accordance with ST's datasheet and application notes.
 
 ### Altium Designer Views
 
